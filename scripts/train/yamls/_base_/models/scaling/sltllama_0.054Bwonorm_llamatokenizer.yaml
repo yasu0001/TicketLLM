@@ -1,0 +1,35 @@
+max_seq_len: 2048
+
+tokenizer:
+  name: hf-internal-testing/llama-tokenizer
+  kwargs:
+    model_max_length: ${max_seq_len}
+
+model:
+  name: mpt_causal_lm
+  # init_device: cuda
+  # Set the below model parameters to match the checkpoint specified with load_path
+  d_model: 512
+  n_heads: 8
+  n_layers: 12
+  max_seq_len: ${max_seq_len}
+  vocab_size: 32000
+  attn_config:
+    attn_type: 'slt_multihead_attention'
+    attn_pdrop: 0.0
+    attn_impl: 'flash'
+    qk_ln: False
+    qk_gn: False
+    attn_uses_sequence_id: False
+    sliding_window_size: -1
+    alibi: False
+    alibi_bias_max: 8
+    rope: True
+    rope_theta: 10000
+  ffn_config:
+    ffn_type: 'mptgluwnorm'
+    ffn_act_fn:
+      name: 'silu'
+    ffn_hidden_size: 1366
+  no_bias: True
+  norm_type: 'rmsnorm'

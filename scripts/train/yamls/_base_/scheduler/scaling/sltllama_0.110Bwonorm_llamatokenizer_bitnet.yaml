@@ -1,0 +1,62 @@
+variables:
+  global_seed: 17
+  max_seq_len: 2048
+
+# Dataloaders
+train_loader:
+  name: text
+  dataset:
+    local: /datasets/redpajama_100B
+    remote:
+    split: train
+    shuffle: true
+    max_seq_len: ${variables.max_seq_len}
+    shuffle_seed: ${variables.global_seed}
+  drop_last: true
+  num_workers: 48
+
+# Optimization
+scheduler:
+  name: twostagelinear_with_warmup
+  t_warmup: 375ba
+  t_stage: 50000ba
+  scale_m: 0.6666666666666667 # 2/3
+  alpha_f: 0.0
+
+optimizer:
+  name: decoupled_adamw
+  lr: 3.0e-3
+  betas:
+  - 0.9
+  - 0.95
+  eps: 1.0e-08
+  weight_decay: 1e-5 # weight_decay is multiplied with the lr
+
+algorithms:
+  gradient_clipping:
+    clipping_type: norm
+    clipping_threshold: 1.0
+  weight_decay_scheduler:
+    max_wd_iter: 50000ba
+
+max_duration: 1ep  # ~ 100B tokens
+eval_interval: 1ep
+eval_first: false
+eval_subset_num_batches: -1
+global_train_batch_size: 512
+
+# System
+seed: ${variables.global_seed}
+device_eval_batch_size: 4
+device_train_microbatch_size: 32
+# device_train_microbatch_size: auto
+precision: amp_bf16
+
+# FSDP
+fsdp_config:
+  sharding_strategy: FULL_SHARD
+  mixed_precision: PURE
+  activation_checkpointing: false
+  activation_checkpointing_reentrant: false
+  activation_cpu_offload: false
+  limit_all_gathers: true

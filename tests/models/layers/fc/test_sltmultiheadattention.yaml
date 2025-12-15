@@ -1,0 +1,8 @@
+attn_type: 'slt_multihead_attention'
+attn_pdrop: 0.0
+attn_impl: 'flash'
+qk_ln: False
+qk_gn: False
+sliding_window_size: -1
+qkv_fc_type: 'bitsltlinearrmsnormte'
+out_fc_type: 'bitsltlinear2rmsnormte'

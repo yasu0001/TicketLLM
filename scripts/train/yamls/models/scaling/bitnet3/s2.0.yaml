@@ -1,0 +1,13 @@
+model:
+  init_config:
+    name: modified_truncated_normal
+    fan_mode: 'fan_in'
+    init_nonlinearity: 'relu'
+    init_div_is_residual: False
+    init_gain: 0.0
+  fc_type: 'bitsltlinears2rmsnormte'
+  attn_config:
+    qkv_fc_type: 'bitsltlinears2te'
+    out_fc_type: 'bitsltlinears2rmsnormte'
+  ffn_config:
+    fc_type: 'bitsltlinears2rmsnormte'

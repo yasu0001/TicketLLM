@@ -1,0 +1,9 @@
+BootStrap: docker
+From: nvcr.io/nvidia/pytorch:24.04-py3
+
+%files
+
+%post
+    git clone git@artic-prometheus:y-okoshi/slt-llm.git /source
+    cd /source
+    pip install --pre -e "."

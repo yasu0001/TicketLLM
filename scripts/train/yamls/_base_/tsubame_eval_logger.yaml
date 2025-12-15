@@ -1,0 +1,20 @@
+# Logging
+progress_bar: false
+log_to_console: true
+console_log_interval: 1ba
+
+callbacks:
+  speed_monitor:
+    window_size: 10
+  lr_monitor: {}
+  memory_monitor: {}
+  runtime_estimator: {}
+
+loggers:
+  wandb:
+    project: llmfoundry_eval_ppl
+    init_kwargs:
+      dir: /gs/fs/tga-artic/y-okoshi/slt-llm/wandb
+
+save_interval: 1ep
+save_folder: /gs/fs/tga-artic/y-okoshi/slt-llm/work/{run_name}/checkpoints

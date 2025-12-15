@@ -1,0 +1,15 @@
+[tool.poetry]
+name = "slt-llm"
+version = "0.1.0"
+description = ""
+authors = ["Okoshi Yasuyuki <okoshi.yasuyuki@artic.iir.titech.ac.jp>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.10"
+packaging = "^24.0"
+setuptools = "67.0.0"
+
+[build-system]
+requires = ["setuptools < 68.0.0"]
+build-backend = "setuptools.build_meta"
